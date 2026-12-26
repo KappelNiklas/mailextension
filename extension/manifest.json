@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "MailExtension",
-  "description": "Gmail-Nachrichten direkt in der Browser-Leiste lesen.",
+  "description": "Liest deine Mails aus Gmail™ in einem kleinen Popup oben rechts. Nur Lesezugriff, kein eigener Server.",
   "version": "0.1.0",
   "minimum_chrome_version": "123",
   "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAvHRxW5GOVrkIjmLW8ZB9sxVPnIv+Dn9K5hC2gS2+Enx4BbFUt+Ur09cv6TrLOPjhTlcI7KFRRBPC6H6boxnA6Nyt9oBazfwG95l/oWFfDXyf986ZGyD/J4M4LHiQcleaeckTtzP+mSptWf0gaT8pKI51Y3tikiin49OUqJ7S1OYILok8c6DPJNlyZ1OZ0wXYfbKMQBmutjnYrspHt8J3OJSQD0E/cw7nQ0ns0jNQgAUSSey5woGTxGYHMMdMN0eZQv6NvgEwUtT829k/IN24//YY7Y3cbm9OxFePtOQzNwLdnK5J0KFo6e2rETasniagnNnlcQM3YA3qANB5eoy6/wIDAQAB",

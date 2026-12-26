@@ -26,4 +26,6 @@ Solange dein Google-Projekt im Status „Test“ ist, warnt Google beim Login vo
 
 Kein Build-Schritt, keine Abhängigkeiten. Tests: `node --test`
 
+Paket für den Chrome Web Store: `node store/package.mjs`. Ablauf und Texte für den Eintrag stehen in [store/EINTRAG.md](store/EINTRAG.md).
+
 Die mitgelieferte Schrift Barlow steht unter der SIL Open Font License (`extension/fonts/LICENSE.txt`).

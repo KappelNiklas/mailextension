@@ -1,13 +1,19 @@
 // Die Anmeldung läuft im Service Worker, weil sich das Popup schließt, sobald
 // das Google-Fenster den Fokus bekommt, und ein Login dort abbrechen würde.
 
+import { CLIENT_ID } from './config.js';
+
 const SCOPE = 'https://www.googleapis.com/auth/gmail.readonly';
 
 let pendingSilentLogin = null;
 
+const getClientId = async () =>
+  CLIENT_ID || (await chrome.storage.local.get('clientId')).clientId;
+
 async function authorize({ interactive }) {
-  const { clientId, email } = await chrome.storage.local.get(['clientId', 'email']);
+  const clientId = await getClientId();
   if (!clientId) throw new Error('not_configured');
+  const { email } = await chrome.storage.local.get('email');
 
   const state = crypto.randomUUID();
   const url = new URL('https://accounts.google.com/o/oauth2/v2/auth');
@@ -41,8 +47,8 @@ async function getToken() {
   const { token, expiresAt } = await chrome.storage.session.get(['token', 'expiresAt']);
   if (token && expiresAt > Date.now() + 60_000) return token;
 
-  const { clientId, signedIn } = await chrome.storage.local.get(['clientId', 'signedIn']);
-  if (!clientId) throw new Error('not_configured');
+  if (!(await getClientId())) throw new Error('not_configured');
+  const { signedIn } = await chrome.storage.local.get('signedIn');
   if (!signedIn) throw new Error('login_required');
 
   // Mehrere parallele Anfragen teilen sich eine stille Erneuerung.

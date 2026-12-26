@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <title>Datenschutz bei MailExtension</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: light-dark(#f3f5fb, #111628);
+        --ink: light-dark(#141c36, #e9ecf7);
+        --muted: light-dark(#586180, #9ba5c4);
+        --blue: light-dark(#2446c8, #93a9ff);
+        --line: light-dark(#dbe1ef, #2b3352);
+      }
+      body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 Barlow, system-ui, sans-serif; }
+      .airmail { height: 10px; overflow: hidden; background: light-dark(#ffffff, #1b2139); }
+      .airmail::before {
+        content: '';
+        display: block;
+        height: 100%;
+        margin: 0 -48px;
+        background: linear-gradient(90deg, #d8344a 0 14px, transparent 14px 24px, #2446c8 24px 38px, transparent 38px 48px) 0 0 / 48px 100%;
+        transform: skewX(-35deg);
+      }
+      main { max-width: 660px; margin: 0 auto; padding: 48px 20px 80px; }
+      h1 { margin: 0 0 8px; font-size: 34px; line-height: 1.15; text-wrap: balance; }
+      h2 { margin: 40px 0 8px; font-size: 21px; line-height: 1.3; }
+      p, ul { margin: 0 0 14px; }
+      ul { padding-left: 22px; }
+      li { margin-bottom: 6px; }
+      a { color: var(--blue); }
+      .date { color: var(--muted); }
+      [lang='en'] { padding-top: 14px; border-top: 1px solid var(--line); }
+    </style>
+  </head>
+  <body>
+    <div class="airmail" aria-hidden="true"></div>
+    <main>
+      <h1>Datenschutz bei MailExtension</h1>
+      <p class="date">Stand: 26. Dezember 2026</p>
+      <p>MailExtension ist eine Browser-Erweiterung, mit der du deine Mails aus Gmail™ in einem kleinen Popup liest. Es gibt keinen Server des Entwicklers. Deine Mails gehen direkt von Google in deinen Browser, der Entwickler bekommt sie nie zu sehen.</p>
+
+      <h2>Worauf die Erweiterung zugreift</h2>
+      <p>Nach deiner Anmeldung bei Google fragt sie nur den Lesezugriff auf Gmail ab (<code>gmail.readonly</code>). Damit liest sie:</p>
+      <ul>
+        <li>deine Mails samt Absender, Empfängern, Betreff, Text und Anhängen</li>
+        <li>die Zahl der ungelesenen Mails im Eingang</li>
+        <li>deine Gmail-Adresse</li>
+      </ul>
+      <p>Mails senden, ändern oder löschen kann sie nicht. Dein Passwort gibst du nur bei Google ein, die Erweiterung erfährt es nicht.</p>
+
+      <h2>Wofür die Daten verwendet werden</h2>
+      <p>Nur dafür, dir deine Mails im Popup anzuzeigen, sie zu durchsuchen und Anhänge herunterzuladen. Deine Adresse zeigt dir, mit welchem Konto du angemeldet bist, und öffnet beim Antworten das richtige Gmail-Konto. Es gibt keine Werbung, keine Statistik und keine Auswertung deiner Daten.</p>
+
+      <h2>Was gespeichert wird</h2>
+      <p>Alles Folgende liegt nur in deinem Browser:</p>
+      <ul>
+        <li>deine Gmail-Adresse und die Angabe, dass du angemeldet bist, bis du dich abmeldest oder die Erweiterung entfernst</li>
+        <li>die Client-ID, falls du eine eigene eingetragen hast, bis du die Erweiterung entfernst</li>
+        <li>der Zugangsschlüssel von Google, höchstens bis du den Browser schließt oder dich abmeldest</li>
+      </ul>
+      <p>Mails speichert die Erweiterung nicht. Sie verschwinden, sobald sich das Popup schließt. Anhänge landen nur dann auf deinem Gerät, wenn du sie herunterlädst.</p>
+
+      <h2>Mit wem Daten geteilt werden</h2>
+      <p>Mit niemandem außer Google, wo deine Mails ohnehin liegen. Daten werden nicht verkauft und nicht an Dritte weitergegeben.</p>
+      <p>Externe Bilder in Mails sind blockiert. Wenn du auf „Bilder anzeigen“ klickst, lädt dein Browser sie vom Server des Absenders. Der Absender kann dann deine IP-Adresse sehen und erkennen, dass du die Mail geöffnet hast. Das Gleiche gilt für Links, die du in einer Mail anklickst.</p>
+
+      <h2>Zugriff beenden</h2>
+      <p>Wenn du dich über das Personen-Symbol abmeldest, widerruft die Erweiterung ihren Zugriff bei Google und löscht deine Adresse. Du kannst den Zugriff auch jederzeit in deinem <a href="https://myaccount.google.com/connections">Google-Konto</a> entfernen.</p>
+
+      <h2>Eingeschränkte Nutzung</h2>
+      <p>Die Nutzung der Informationen, die MailExtension von Google-APIs erhält, entspricht der <a href="https://developer.chrome.com/docs/webstore/program-policies/limited-use">Chrome Web Store User Data Policy</a> und der <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, einschließlich der Anforderungen zur eingeschränkten Nutzung (Limited Use).</p>
+      <p lang="en">The use of information received from Google APIs will adhere to the Chrome Web Store User Data Policy and the Google API Services User Data Policy, including the Limited Use requirements.</p>
+
+      <h2>Kontakt</h2>
+      <p>Fragen beantwortet der Entwickler unter der E-Mail-Adresse, die im Chrome Web Store beim Eintrag von MailExtension steht. Ändert sich diese Erklärung, steht die neue Fassung mit neuem Datum hier.</p>
+      <p>Gmail ist eine Marke von Google LLC. MailExtension stammt nicht von Google.</p>
+    </main>
+  </body>
+</html>

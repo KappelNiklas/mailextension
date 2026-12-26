@@ -1,3 +1,4 @@
+import { CLIENT_ID } from './config.js';
 import {
   getMessage,
   getPartData,
@@ -140,7 +141,7 @@ function showLogin(error) {
       }
     },
   });
-  $('notice-settings').hidden = false;
+  $('notice-settings').hidden = Boolean(CLIENT_ID);
 }
 
 /** Zeigt bei fehlender Anmeldung den passenden Hinweis. Sonst: false. */
