@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width">
+    <title>MailExtension einrichten</title>
+    <link rel="icon" href="icons/32.png">
+    <link rel="stylesheet" href="fonts/fonts.css">
+    <link rel="stylesheet" href="style.css">
+    <script type="module" src="options.js"></script>
+  </head>
+  <body class="setup-page">
+    <div class="airmail" aria-hidden="true"></div>
+    <main class="setup">
+      <header class="setup-title">
+        <div>
+          <h1>In fünf Schritten zu deiner Post</h1>
+          <p>Google verlangt für den Zugriff auf Gmail eine eigene Client-ID. Du legst sie einmal an, danach genügt der Google-Login.</p>
+        </div>
+        <div id="franking" class="franking" aria-hidden="true"></div>
+      </header>
+      <ol>
+        <li>Lege in der <a href="https://console.cloud.google.com/projectcreate" target="_blank" rel="noopener">Google Cloud Console</a> ein Projekt an.</li>
+        <li><a href="https://console.cloud.google.com/apis/library/gmail.googleapis.com" target="_blank" rel="noopener">Aktiviere die Gmail-API</a> für dieses Projekt.</li>
+        <li>Richte den <a href="https://console.cloud.google.com/auth/overview" target="_blank" rel="noopener">Zustimmungsbildschirm</a> mit der Zielgruppe „Extern“ ein. Trage danach unter <a href="https://console.cloud.google.com/auth/audience" target="_blank" rel="noopener">Zielgruppe</a> deine Gmail-Adresse als Testnutzer ein.</li>
+        <li>
+          <a href="https://console.cloud.google.com/auth/clients/create" target="_blank" rel="noopener">Erstelle einen OAuth-Client</a> vom Typ „Webanwendung“ mit dieser autorisierten Weiterleitungs-URI:
+          <div class="field">
+            <input id="redirect" readonly aria-label="Weiterleitungs-URI">
+            <button id="copy">Kopieren</button>
+          </div>
+        </li>
+        <li>
+          Füge die Client-ID hier ein. Das Client-Secret brauchst du nicht.
+          <form id="form">
+            <div class="field">
+              <input id="client-id" aria-label="Client-ID" placeholder="1234-abc.apps.googleusercontent.com" autocomplete="off" spellcheck="false" required>
+              <button class="primary">Speichern</button>
+            </div>
+            <p id="result" role="status"></p>
+          </form>
+        </li>
+      </ol>
+    </main>
+  </body>
+</html>

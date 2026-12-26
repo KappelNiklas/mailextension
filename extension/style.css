@@ -1,0 +1,522 @@
+/*
+ * Luftpost: Absender sind Briefmarken, geöffnete Mails sind Umschläge mit
+ * Poststempel, und der Streifen am oberen Rand läuft, solange etwas lädt.
+ */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f3f5fb, #111628);
+  --raised: light-dark(#ffffff, #1b2139);
+  --hover: light-dark(#e8ecf7, #232b4a);
+  --line: light-dark(#dbe1ef, #2b3352);
+  --ink: light-dark(#141c36, #e9ecf7);
+  --muted: light-dark(#586180, #9ba5c4);
+  --blue: light-dark(#2446c8, #93a9ff);
+  --on-blue: light-dark(#ffffff, #0e1430);
+  --red: light-dark(#d02a45, #ff7488);
+  --stripe-blue: light-dark(#2446c8, #5673ee);
+  --stripe-red: light-dark(#d8344a, #e4495f);
+  --shadow: light-dark(rgb(20 28 54 / 0.16), rgb(0 0 0 / 0.45));
+  --display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 14.5px/1.4 Barlow, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+h1, h2, p, ul { margin: 0; }
+ul { padding: 0; list-style: none; }
+button, input { font: inherit; color: inherit; }
+button { padding: 0; border: 0; background: none; cursor: pointer; }
+button:disabled { cursor: default; opacity: 0.6; }
+a { color: inherit; text-decoration: none; }
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+h1:focus { outline: none; }
+
+svg { flex: none; }
+.icon svg, .search svg, .compose svg, .outline svg {
+  width: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* ---------- Briefmarke, Stempel, Streifen ---------- */
+
+.stamp {
+  display: block;
+  width: 40px;
+  filter: drop-shadow(0 1px 1.5px var(--shadow));
+}
+.stamp text { font-family: var(--display); font-weight: 600; }
+
+.postmark { display: block; width: 124px; }
+.postmark text { font-family: var(--display); font-weight: 600; }
+
+/* Marke rechts, Stempel so darüber, dass seine Wellen sie entwerten. */
+.franking { position: relative; flex: none; width: 136px; height: 70px; }
+.franking .stamp { position: absolute; top: 2px; right: 0; width: 58px; }
+.franking .postmark {
+  position: absolute;
+  z-index: 1;
+  top: 5px;
+  left: 0;
+  color: var(--ink);
+  opacity: 0.72;
+  transform: rotate(-7deg);
+}
+
+.airmail { position: relative; z-index: 2; flex: none; height: 6px; overflow: hidden; background: light-dark(#ffffff, #1b2139); }
+.airmail::before {
+  content: '';
+  position: absolute;
+  inset: 0 -48px;
+  background: linear-gradient(
+    90deg,
+    var(--stripe-red) 0 14px, transparent 14px 24px,
+    var(--stripe-blue) 24px 38px, transparent 38px 48px
+  ) 0 0 / 48px 100%;
+  transform: skewX(-35deg);
+}
+.busy .airmail::before { animation: airmail 0.7s linear infinite; }
+@keyframes airmail { to { transform: translateX(48px) skewX(-35deg); } }
+
+/* ---------- Popup ---------- */
+
+.app { width: 380px; height: 560px; overflow: hidden; }
+
+.mail {
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+  height: 100%;
+}
+/* Beide Ansichten liegen übereinander, damit die Liste ihre Position behält. */
+.pane { grid-area: 2 / 1; position: relative; display: flex; flex-direction: column; min-height: 0; }
+.read-pane, .reading .list-pane { visibility: hidden; }
+.reading .read-pane { visibility: visible; }
+
+.bar { display: flex; flex: none; align-items: center; gap: 4px; padding: 10px 10px 6px 12px; }
+
+.icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+}
+.icon:hover { background: var(--hover); }
+.icon:active svg { transform: scale(0.88); }
+.icon svg { transition: transform 0.15s; }
+.busy #refresh svg { animation: turn 0.9s linear infinite; }
+@keyframes turn { to { rotate: 360deg; } }
+
+.search { position: relative; flex: 1; margin-right: 4px; }
+.search svg { position: absolute; top: 8px; left: 11px; color: var(--muted); pointer-events: none; }
+.search input {
+  width: 100%;
+  height: 36px;
+  padding: 0 10px 1px 38px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--raised);
+}
+.search input::placeholder { color: var(--muted); opacity: 1; }
+.search input:focus { border-color: var(--blue); outline: 1px solid var(--blue); }
+
+.menu {
+  inset: 58px 12px auto auto;
+  width: 220px;
+  margin: 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--raised);
+  color: var(--ink);
+  box-shadow: 0 10px 30px var(--shadow);
+}
+.menu p { color: var(--muted); font-size: 13px; }
+.menu strong { display: block; overflow: hidden; color: var(--ink); font-size: 14.5px; font-weight: 600; text-overflow: ellipsis; }
+.menu button {
+  width: 100%;
+  margin-top: 12px;
+  padding: 7px;
+  border-radius: 8px;
+  background: var(--hover);
+  font-weight: 600;
+}
+.menu button:hover { background: var(--line); }
+
+.folders { display: flex; flex: none; justify-content: space-between; padding: 0 14px; border-bottom: 1px solid var(--line); }
+.folders button {
+  position: relative;
+  padding: 7px 0 9px;
+  color: var(--muted);
+  font-weight: 500;
+}
+.folders button:hover { color: var(--ink); }
+.folders button::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 3px;
+  border-radius: 3px 3px 0 0;
+  background: var(--blue);
+  transform: scaleX(0);
+  transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.folders [aria-current] { color: var(--ink); font-weight: 700; }
+.folders [aria-current]::after { transform: none; }
+.count:not(:empty) {
+  margin-left: 5px;
+  padding: 1px 6px;
+  border-radius: 9px;
+  background: var(--red);
+  color: light-dark(#ffffff, #2b0009);
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+/* ---------- Liste ---------- */
+
+.scroll { flex: 1; min-height: 0; padding-bottom: 72px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--line) transparent; }
+
+.group {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  padding: 11px 16px 5px;
+  background: var(--bg);
+}
+.group h2 { color: var(--muted); font-size: 13px; font-weight: 600; line-height: 1.2; }
+
+.row, .ghost { display: flex; gap: 13px; width: 100%; padding: 9px 16px 10px; text-align: left; }
+.row { position: relative; }
+.row:hover { background: var(--hover); }
+.row:focus-visible { border-radius: 10px; outline-offset: -3px; }
+.row .stamp { margin-top: 2px; transition: rotate 0.2s cubic-bezier(0.2, 0.8, 0.2, 1), scale 0.2s; }
+.row:hover .stamp { rotate: -5deg; scale: 1.06; }
+.row-text { flex: 1; min-width: 0; }
+.row-top { display: flex; align-items: baseline; gap: 6px; }
+.who, .subject, .snippet { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.who { font-size: 15px; font-weight: 500; }
+.star { color: light-dark(#b97a00, #f8c64b); font-size: 13px; line-height: 1; }
+.when { margin-left: auto; color: var(--muted); font-size: 12.5px; white-space: nowrap; }
+.subject, .snippet { display: block; line-height: 1.32; }
+.snippet { color: var(--muted); font-size: 13.5px; }
+.unread .who { font-weight: 700; }
+.unread .subject { font-weight: 600; }
+.unread .when { color: var(--red); font-weight: 700; }
+.unread::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  bottom: 11px;
+  left: 0;
+  width: 4px;
+  border-radius: 0 4px 4px 0;
+  background: var(--red);
+}
+
+/* Leere Markenfelder, bis die Mails da sind. */
+.ghost-stamp { flex: none; width: 40px; height: 44px; margin-top: 2px; border: 1.5px dashed var(--line); border-radius: 3px; }
+.ghost { animation: appear 0.3s 0.12s both; }
+.ghost:first-child { margin-top: 20px; }
+.ghost i, .letter-status i { display: block; height: 9px; border-radius: 5px; background: var(--line); }
+.ghost i { margin: 5px 0 9px; }
+.ghost i:nth-child(1) { width: 45%; }
+.ghost i:nth-child(2) { width: 80%; }
+.ghost i:nth-child(3) { width: 65%; }
+.ghost:nth-child(even) i:nth-child(1) { width: 34%; }
+.ghost:nth-child(even) i:nth-child(2) { width: 62%; }
+@keyframes appear { from { opacity: 0; } }
+
+.status { padding: 0 32px; color: var(--muted); font-size: 16px; text-align: center; text-wrap: balance; }
+.status:empty { display: none; }
+.status::before {
+  content: '';
+  display: block;
+  width: 58px;
+  height: 64px;
+  margin: 76px auto 18px;
+  border: 2px dashed color-mix(in srgb, var(--muted) 45%, transparent);
+  border-radius: 4px;
+}
+
+.more { display: block; margin: 12px auto 0; padding: 7px 16px; border-radius: 18px; color: var(--blue); font-weight: 600; }
+.more:hover:enabled { background: var(--hover); }
+
+.compose {
+  position: absolute;
+  z-index: 2;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  height: 46px;
+  padding: 0 18px 0 14px;
+  border-radius: 23px;
+  background: var(--blue);
+  color: var(--on-blue);
+  box-shadow: 0 6px 18px light-dark(rgb(36 70 200 / 0.35), rgb(0 0 0 / 0.5));
+  font-size: 15.5px;
+  font-weight: 600;
+  transition: padding 0.2s, translate 0.2s;
+}
+.compose:hover { translate: 0 -2px; }
+.compose span { max-width: 90px; padding-left: 8px; overflow: hidden; transition: max-width 0.2s, padding 0.2s, opacity 0.15s; }
+.compose.compact { padding: 0 13px; }
+.compose.compact span { max-width: 0; padding-left: 0; opacity: 0; }
+
+/* ---------- Geöffnete Mail ---------- */
+
+.read-pane .bar { justify-content: space-between; padding: 8px 14px 4px 8px; }
+
+.outline {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 10px 5px 14px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--raised);
+  color: var(--blue);
+  font-weight: 600;
+}
+.outline:hover { border-color: var(--blue); }
+.outline svg { width: 17px; stroke-width: 2; }
+
+.cover { display: flex; flex: none; gap: 10px; padding: 4px 16px 0; }
+.sender { flex: 1; min-width: 0; padding-top: 2px; color: var(--muted); font-size: 13.5px; line-height: 1.35; }
+.sender p { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sender .from-name {
+  display: -webkit-box;
+  margin-bottom: 2px;
+  color: var(--ink);
+  font-size: 16.5px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: normal;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.read-pane h1 {
+  flex: none;
+  max-height: 75px;
+  margin: 9px 16px 12px;
+  overflow-y: auto;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.22;
+  overflow-wrap: anywhere;
+  scrollbar-width: thin;
+  text-wrap: pretty;
+}
+
+.images-bar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 12px 10px;
+  padding: 4px 4px 4px 12px;
+  border-radius: 10px;
+  background: var(--hover);
+  font-size: 13.5px;
+}
+.images-bar button { padding: 4px 10px; border-radius: 7px; color: var(--blue); font-weight: 600; }
+.images-bar button:hover { background: var(--raised); }
+
+/* Der Briefbogen, der aus dem Umschlag schaut. */
+.letter {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 14px 14px 0 0;
+  background: var(--raised);
+  box-shadow: 0 -1px 0 var(--line), 0 -6px 16px -8px var(--shadow);
+}
+.letter.white { background: #ffffff; }
+.letter iframe { display: block; width: 100%; height: 100%; border: 0; animation: appear 0.18s; }
+.letter-status { padding: 22px 18px; color: var(--muted); }
+.letter-status i { margin-bottom: 13px; animation: appear 0.3s 0.15s both; }
+.letter-status i:nth-child(2) { width: 92%; }
+.letter-status i:nth-child(3) { width: 97%; }
+.letter-status i:nth-child(4) { width: 84%; }
+.letter-status i:nth-child(5) { width: 40%; }
+
+.attachments {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: none;
+  gap: 8px;
+  padding: 10px 12px;
+  overflow-x: auto;
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+.attachments li { flex: none; }
+.attachments button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  max-width: 230px;
+  padding: 6px 12px 6px 6px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--raised);
+  text-align: left;
+}
+.attachments button:hover:enabled { border-color: var(--blue); }
+.file-type {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 34px;
+  border-radius: 6px;
+  background: var(--blue);
+  color: var(--on-blue);
+  font: 600 13px var(--display);
+}
+.file-text { min-width: 0; line-height: 1.25; }
+.file-name { display: block; overflow: hidden; font-size: 13.5px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.file-size { color: var(--muted); font-size: 12.5px; }
+
+/* ---------- Übergang Liste und Mail ---------- */
+
+::view-transition-old(root) { animation: leave 0.12s ease-in both; }
+::view-transition-new(root) { animation: arrive 0.26s 0.06s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+::view-transition-group(stamp) { animation-duration: 0.32s; animation-timing-function: cubic-bezier(0.3, 0.9, 0.3, 1); }
+@keyframes leave { to { opacity: 0; } }
+@keyframes arrive { from { opacity: 0; translate: 0 10px; } }
+
+/* ---------- Anmeldung ---------- */
+
+.notice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 24px 34px 20px;
+  background: #2446c8;
+  color: #ffffff;
+  text-align: center;
+}
+.envelope {
+  position: relative;
+  width: 272px;
+  height: 172px;
+  margin-bottom: 38px;
+  border: 9px solid;
+  border-image: repeating-linear-gradient(-45deg, #d8344a 0 11px, #ffffff 11px 19px, #4b6bea 19px 30px, #ffffff 30px 38px) 9;
+  background: #ffffff;
+  box-shadow: 0 18px 40px rgb(6 14 60 / 0.45);
+  color: #141c36;
+  rotate: -5deg;
+  animation: drop 0.6s cubic-bezier(0.2, 0.9, 0.25, 1.15) both;
+}
+.envelope .franking { position: absolute; top: 9px; right: 11px; }
+.envelope .postmark { color: #141c36; animation: postmark 0.28s 0.55s cubic-bezier(0.3, 0, 0.3, 1) both; }
+.address { position: absolute; bottom: 24px; left: 92px; width: 118px; height: 40px; background: linear-gradient(#c3cbe2 0 0) 0 0 / 100% 3px no-repeat, linear-gradient(#c3cbe2 0 0) 0 18px / 82% 3px no-repeat, linear-gradient(#c3cbe2 0 0) 0 36px / 58% 3px no-repeat; }
+@keyframes drop { from { opacity: 0; translate: 0 -46px; rotate: 7deg; } }
+@keyframes postmark { from { opacity: 0; scale: 1.7; } }
+
+.notice h1 { font-size: 27px; font-weight: 700; line-height: 1.15; text-wrap: balance; }
+.notice p { margin-top: 8px; color: #dbe3ff; font-size: 15.5px; text-wrap: balance; }
+.notice .notice-error { padding: 7px 14px; border-radius: 8px; background: #ffffff; color: #a81630; font-size: 14.5px; font-weight: 600; }
+.notice-action {
+  width: 100%;
+  margin-top: 24px;
+  padding: 12px;
+  border-radius: 24px;
+  background: #ffffff;
+  color: #1b37a6;
+  font-size: 16.5px;
+  font-weight: 700;
+}
+.notice-action:hover:enabled { background: #e6ebff; }
+.notice-settings { margin-top: 10px; padding: 5px 12px; border-radius: 14px; color: #dbe3ff; font-size: 14px; }
+.notice-settings:hover { color: #ffffff; text-decoration: underline; }
+.notice :focus-visible { outline-color: #ffffff; }
+
+/* ---------- Einrichtung ---------- */
+
+.setup-page { min-height: 100vh; }
+.setup { max-width: 640px; margin: 0 auto; padding: 56px 24px 72px; }
+.setup-title { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; margin-bottom: 44px; }
+.setup h1 { font-size: 38px; font-weight: 700; letter-spacing: -0.015em; line-height: 1.08; text-wrap: balance; }
+.setup-title p { max-width: 46ch; margin-top: 12px; color: var(--muted); font-size: 17px; }
+
+.setup ol { margin: 0; padding: 0; list-style: none; counter-reset: step; font-size: 16.5px; }
+.setup li { position: relative; padding: 5px 0 32px 62px; counter-increment: step; }
+.setup li::before {
+  content: counter(step);
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 1.6px solid var(--blue);
+  border-radius: 50%;
+  outline: 1px solid var(--blue);
+  outline-offset: -6px;
+  color: var(--blue);
+  font: 600 18px var(--display);
+}
+.setup li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 46px;
+  bottom: 8px;
+  left: 18px;
+  border-left: 2px dashed var(--line);
+}
+.setup li a { color: var(--blue); font-weight: 600; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.setup .field { display: flex; gap: 8px; margin-top: 12px; }
+.setup input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--raised);
+  font-size: 15px;
+}
+.setup input::placeholder { color: var(--muted); opacity: 1; }
+.setup button { min-width: 108px; padding: 0 18px; border: 1px solid var(--line); border-radius: 10px; background: var(--raised); font-weight: 600; }
+.setup button:hover { border-color: var(--blue); }
+.setup .primary { border-color: transparent; background: var(--blue); color: var(--on-blue); }
+#result { min-height: 24px; margin-top: 10px; font-weight: 500; }
+#result.error { color: var(--red); }
+
+@media (max-width: 560px) {
+  .setup-title .franking { display: none; }
+  .setup h1 { font-size: 30px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { transition: none !important; }
+  .envelope, .envelope .postmark, .ghost, .letter iframe, .letter-status i { animation: none; }
+  /* Der Streifen zeigt weiterhin, dass etwas lädt, aber ohne zu laufen. */
+  .busy .airmail::before, .busy #refresh svg { animation: pulse 1.6s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: 0.35; } }
+}
