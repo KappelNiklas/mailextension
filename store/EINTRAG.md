@@ -24,7 +24,7 @@
 
 ### 4. Ausfüllen und einreichen
 
-`datenschutz.html` unter einer öffentlichen Adresse ablegen, die Texte unten übernehmen, die Bilder aus `bilder/` hochladen und zur Überprüfung einreichen. Laut Google dauert sie meist einige Tage, manchmal einige Wochen.
+Die Texte unten übernehmen, die Bilder aus `bilder/` hochladen und zur Überprüfung einreichen. Laut Google dauert sie meist einige Tage, manchmal einige Wochen.
 
 ## Grenzen ohne Prüfung durch Google
 
@@ -106,7 +106,9 @@ oauth2.googleapis.com: Hier widerruft die Erweiterung beim Abmelden ihr Zugriffs
 
 Die drei Erklärungen darunter treffen zu: kein Verkauf an Dritte, keine Nutzung für andere Zwecke, keine Nutzung zur Prüfung der Kreditwürdigkeit.
 
-**Datenschutzerklärung:** die öffentliche Adresse von `datenschutz.html`
+**Datenschutzerklärung:** https://kappelniklas.github.io/mailextension-datenschutz/
+
+Die Seite liegt im öffentlichen Repo [mailextension-datenschutz](https://github.com/KappelNiklas/mailextension-datenschutz). Änderungen an `datenschutz.html` müssen dort als `index.html` hochgeladen werden.
 
 ### Vertrieb
 

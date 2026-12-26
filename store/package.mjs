@@ -1,13 +1,16 @@
 // Packt extension/ für den Chrome Web Store: node store/package.mjs
+// Zum Weitergeben, mit Ordner und Anleitung: node store/package.mjs --download
 import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { crc32, deflateRawSync } from 'node:zlib';
 import { CLIENT_ID } from '../extension/config.js';
 
+const download = process.argv.includes('--download');
 const source = new URL('../extension/', import.meta.url);
 const manifest = JSON.parse(readFileSync(new URL('manifest.json', source)));
 
-// Der Store vergibt die ID selbst und lehnt neue Pakete mit „key“ ab.
-delete manifest.key;
+// Der Store vergibt die ID selbst und lehnt neue Pakete mit „key“ ab. Lokal
+// geladen sorgt „key“ dafür, dass die ID auf jedem Gerät gleich ist.
+if (!download) delete manifest.key;
 // Mit eingebauter Client-ID gibt es nichts einzurichten.
 if (CLIENT_ID) delete manifest.options_page;
 
@@ -21,11 +24,15 @@ const files = [];
 const directory = [];
 let offset = 0;
 
-for (const name of names) {
-  const data =
-    name === 'manifest.json'
-      ? Buffer.from(JSON.stringify(manifest, null, 2))
-      : readFileSync(new URL(name, source));
+const entries = names.map((name) => [
+  download ? `MailExtension/${name}` : name,
+  name === 'manifest.json'
+    ? Buffer.from(JSON.stringify(manifest, null, 2))
+    : readFileSync(new URL(name, source)),
+]);
+if (download) entries.push(['ANLEITUNG.txt', readFileSync(new URL('ANLEITUNG.txt', import.meta.url))]);
+
+for (const [name, data] of entries) {
   const packed = deflateRawSync(data, { level: 9 });
 
   // Felder, die im Dateikopf und im Verzeichnis gleich sind. 0x21 ist der 1.1.1980.
@@ -50,14 +57,14 @@ for (const name of names) {
 const index = Buffer.concat(directory);
 const end = Buffer.alloc(22);
 end.write('PK\x05\x06', 'latin1');
-end.writeUInt16LE(names.length, 8);
-end.writeUInt16LE(names.length, 10);
+end.writeUInt16LE(entries.length, 8);
+end.writeUInt16LE(entries.length, 10);
 end.writeUInt32LE(index.length, 12);
 end.writeUInt32LE(offset, 16);
 
-const target = `mailextension-${manifest.version}.zip`;
+const target = `mailextension-${download ? 'download-' : ''}${manifest.version}.zip`;
 writeFileSync(new URL(target, import.meta.url), Buffer.concat([...files, index, end]));
-console.log(`store/${target}: ${names.length} Dateien, ${Math.round((offset + index.length) / 1024)} KB`);
-if (!CLIENT_ID) {
+console.log(`store/${target}: ${entries.length} Dateien, ${Math.round((offset + index.length) / 1024)} KB`);
+if (!CLIENT_ID && !download) {
   console.log('Ohne CLIENT_ID in extension/config.js. Zum Einreichen fehlt sie noch, für den ersten Entwurf reicht das Paket.');
 }

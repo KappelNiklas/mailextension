@@ -1,0 +1,23 @@
+MailExtension installieren
+==========================
+
+Geht in Chrome, Edge, Brave, Vivaldi und anderen Chromium-Browsern ab Version 123.
+
+1. Entpacke das ZIP und lege den Ordner "MailExtension" an einen festen Platz.
+   Er muss dort bleiben, der Browser lädt die Erweiterung immer von da.
+2. Öffne chrome://extensions (in Edge: edge://extensions).
+3. Schalte den Entwicklermodus ein.
+4. Klicke auf "Entpackte Erweiterung laden" und wähle den Ordner "MailExtension".
+5. Klicke auf das Puzzle-Symbol und hefte MailExtension an.
+6. Klicke auf das Symbol. Beim ersten Mal öffnest du dort die Einrichtung.
+   Sie zeigt dir, wie du kostenlos eine eigene Google-Client-ID anlegst.
+7. Klicke wieder auf das Symbol und melde dich bei Google an.
+
+Google warnt beim Login vor einer nicht überprüften App. Das liegt daran, dass
+dein eigenes Google-Projekt nicht von Google geprüft ist.
+
+Die Erweiterung aktualisiert sich nicht von selbst. Für eine neue Version
+ersetzt du den Ordner und klickst in chrome://extensions auf "Neu laden".
+
+Datenschutz: https://kappelniklas.github.io/mailextension-datenschutz/
+Gmail ist eine Marke von Google LLC. MailExtension stammt nicht von Google.
