@@ -19,5 +19,5 @@ dein eigenes Google-Projekt nicht von Google geprüft ist.
 Die Erweiterung aktualisiert sich nicht von selbst. Für eine neue Version
 ersetzt du den Ordner und klickst in chrome://extensions auf "Neu laden".
 
-Datenschutz: https://kappelniklas.github.io/mailextension-datenschutz/
+Datenschutz: https://kappelniklas.github.io/mailextension/
 Gmail ist eine Marke von Google LLC. MailExtension stammt nicht von Google.

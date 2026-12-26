@@ -106,9 +106,9 @@ oauth2.googleapis.com: Hier widerruft die Erweiterung beim Abmelden ihr Zugriffs
 
 Die drei Erklärungen darunter treffen zu: kein Verkauf an Dritte, keine Nutzung für andere Zwecke, keine Nutzung zur Prüfung der Kreditwürdigkeit.
 
-**Datenschutzerklärung:** https://kappelniklas.github.io/mailextension-datenschutz/
+**Datenschutzerklärung:** https://kappelniklas.github.io/mailextension/
 
-Die Seite liegt im öffentlichen Repo [mailextension-datenschutz](https://github.com/KappelNiklas/mailextension-datenschutz). Änderungen an `datenschutz.html` müssen dort als `index.html` hochgeladen werden.
+Die Seite kommt aus `docs/index.html` und aktualisiert sich bei jedem Push auf `master`.
 
 ### Vertrieb
 

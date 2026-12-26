@@ -14,17 +14,23 @@ Weil die Extension nur lesen darf, bleiben geöffnete Mails in Gmail ungelesen.
 
 ## Installation
 
+**[Neueste Version herunterladen](https://github.com/KappelNiklas/mailextension/releases/latest)** und das ZIP entpacken.
+
 1. `chrome://extensions` öffnen (Edge: `edge://extensions`) und den Entwicklermodus einschalten.
-2. „Entpackte Erweiterung laden“ wählen und den Ordner `extension` angeben.
+2. „Entpackte Erweiterung laden“ wählen und den Ordner `MailExtension` aus dem ZIP angeben (aus dem Quellcode: `extension`).
 3. Über das Puzzle-Symbol die Extension anheften und auf ihr Symbol klicken.
 4. „Einrichtung öffnen“ wählen. Die Seite erklärt, wie du die nötige Google-Client-ID anlegst.
 5. Wieder auf das Symbol klicken und bei Google anmelden.
 
 Solange dein Google-Projekt im Status „Test“ ist, warnt Google beim Login vor einer nicht überprüften App, und die Freigabe läuft nach sieben Tagen ab. Dann meldest du dich einfach neu an.
 
+[Datenschutzerklärung](https://kappelniklas.github.io/mailextension/)
+
 ## Entwicklung
 
 Kein Build-Schritt, keine Abhängigkeiten. Tests: `node --test`
+
+Paket zum Weitergeben: `node store/package.mjs --download`
 
 Paket für den Chrome Web Store: `node store/package.mjs`. Ablauf und Texte für den Eintrag stehen in [store/EINTRAG.md](store/EINTRAG.md).
 
